@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PebbleLog: a tiny to-do widget for your Windows desktop</title>
 <meta name="description" content="PebbleLog is a small frosted-glass to-do list that lives on your Windows desktop. $5 once, yours for life.">
+<meta property="og:title" content="PebbleLog: your to-do list, right on your desktop">
+<meta property="og:description" content="A tiny frosted-glass to-do widget for Windows 10 and 11. $5 once, yours for life.">
+<meta property="og:image" content="shots/lake.jpg">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="logo.png">
+<link rel="preload" href="fonts/GoogleSansFlex.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -15,81 +21,151 @@
     <a class="brand" href="index.html"><img src="logo.png" alt="">PebbleLog</a>
     <nav class="top">
       <a href="#looks">Looks</a>
+      <a href="#christmas">Christmas</a>
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
-      <a href="#get">Get it</a>
+      <!-- Replace with your live Dodo Payments link -->
+      <a class="btn" href="https://checkout.dodopayments.com/buy/YOUR_PRODUCT_ID" target="_blank" rel="noopener">Buy for $5</a>
     </nav>
   </div>
 </header>
 
+<main>
+
 <section class="hero">
   <div class="wrap">
-    <div>
-      <h1>Your to-do list, right on your desktop.</h1>
-      <p class="lead">PebbleLog is a tiny frosted-glass widget that sits on your Windows wallpaper. Your tasks are always in view, without opening an app.</p>
-      <div class="price-row">
-        <!-- Replace with your live Dodo Payments link -->
-        <a class="btn" href="https://checkout.dodopayments.com/buy/YOUR_PRODUCT_ID" target="_blank" rel="noopener">Buy for $5</a>
-        <span class="price-note"><strong>One-time payment.</strong> Yours for life.</span>
+    <div class="badge"><b>New</b> Christmas snow is here for the holidays</div>
+    <h1>Your to-do list, right on your desktop.</h1>
+    <p class="lead">PebbleLog is a tiny frosted-glass widget that sits on your Windows wallpaper. Your tasks stay in view, without opening an app.</p>
+    <div class="actions">
+      <!-- Replace with your live Dodo Payments link -->
+      <a class="btn" href="https://checkout.dodopayments.com/buy/YOUR_PRODUCT_ID" target="_blank" rel="noopener">Buy for $5</a>
+      <div class="cmd"><span><span class="prompt">&gt;</span> winget install PriyanshiiJainn.Pebble</span><button type="button" data-copy="winget install PriyanshiiJainn.Pebble">Copy</button></div>
+    </div>
+    <p class="fine">One-time payment · Windows 10 and 11 · No account needed</p>
+
+    <div class="frame reveal">
+      <img src="shots/lake.jpg" width="1920" height="1200" alt="PebbleLog's frosted-glass to-do widget on a Windows desktop with a mountain lake wallpaper">
+    </div>
+
+    <div class="facts reveal">
+      <div><strong>~25 MB</strong><span>of memory, idle when unused</span></div>
+      <div><strong>0</strong><span>network connections</span></div>
+      <div><strong>17</strong><span>colours, two styles</span></div>
+      <div><strong>$5</strong><span>once, yours for life</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="looks">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Themes</span>
+      <h2>Made to match your wallpaper.</h2>
+      <p class="section-lead">Clear frosted glass or a solid card, in 17 colours. Drag it anywhere and resize it to fit.</p>
+    </div>
+
+    <div class="showcase reveal" id="showcase">
+      <div>
+        <div class="tabs" role="tablist" aria-label="Themes">
+          <button class="tab" role="tab" aria-selected="true" aria-controls="stage" data-i="0">
+            <span class="sw" style="background:linear-gradient(135deg,#dfe9f5,#9fb3c9)"></span>
+            <strong>Clear glass</strong><small>Blurs your own wallpaper behind every task.</small>
+            <span class="bar"><i></i></span>
+          </button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="stage" data-i="1">
+            <span class="sw" style="background:#EDF4FC"></span>
+            <strong>Clear · Sky</strong><small>A light tint of colour over the glass.</small>
+            <span class="bar"><i></i></span>
+          </button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="stage" data-i="2">
+            <span class="sw" style="background:#0B1430"></span>
+            <strong>Solid · Midnight</strong><small>An opaque card for busy wallpapers.</small>
+            <span class="bar"><i></i></span>
+          </button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="stage" data-i="3">
+            <span class="sw" style="background:#FBEFF3"></span>
+            <strong>Solid · Sakura</strong><small>Soft light colours work just as well.</small>
+            <span class="bar"><i></i></span>
+          </button>
+        </div>
+        <div class="palette" aria-label="A few of the 17 colours">
+          <i style="background:#0B1430"></i><i style="background:#0F1F17"></i><i style="background:#2A1219"></i><i style="background:#1C1530"></i><i style="background:#0A1E2A"></i><i style="background:#EEF8F3"></i><i style="background:#F6F0E6"></i><i style="background:#EDF4FC"></i>
+          <span>and 9 more</span>
+        </div>
+      </div>
+
+      <div class="frame stage" id="stage" role="tabpanel">
+        <img class="on" src="shots/lake.jpg" width="1920" height="1200" alt="PebbleLog as clear frosted glass over a mountain lake">
+        <img src="shots/beach.jpg" width="1920" height="1200" loading="lazy" alt="PebbleLog as clear frosted glass in the Sky colour over a pink sunset sea">
+        <img src="shots/city.jpg" width="1920" height="1200" loading="lazy" alt="PebbleLog as a solid Midnight card over a city skyline at night">
+        <img src="shots/sakura.jpg" width="1920" height="1200" loading="lazy" alt="PebbleLog as a solid Sakura card beside cherry blossoms">
       </div>
     </div>
-
-    <img class="shot hero-shot" src="shots/lake.jpg" width="1920" height="1200" alt="PebbleLog's frosted-glass to-do widget on a Windows desktop with a mountain lake wallpaper">
   </div>
 </section>
 
-<section class="looks" id="looks">
+<section class="xmas" id="christmas">
   <div class="wrap">
-    <h2>Make it yours</h2>
-    <p class="section-lead">Clear frosted glass or a solid card, in 17 colours. Drag it anywhere on your desktop and resize it to fit.</p>
-    <div class="gallery">
-      <figure class="wide">
-        <img class="shot" src="shots/xmas.jpg" width="1920" height="1200" loading="lazy" alt="PebbleLog with Christmas snow, a Santa hat and a red bow, on a snowy cabin wallpaper">
-        <figcaption><strong>Christmas snow.</strong> Snow falls and settles on the card, with a bow and little felt toys. Turn it on with any look.</figcaption>
-      </figure>
-      <figure>
-        <img class="shot" src="shots/city.jpg" width="1920" height="1200" loading="lazy" alt="PebbleLog as a solid Midnight card over a city skyline at night">
-        <figcaption><strong>Solid · Midnight</strong></figcaption>
-      </figure>
-      <figure>
-        <img class="shot" src="shots/sakura.jpg" width="1920" height="1200" loading="lazy" alt="PebbleLog as a solid Sakura card beside cherry blossoms">
-        <figcaption><strong>Solid · Sakura</strong></figcaption>
-      </figure>
-      <figure class="wide">
-        <img class="shot" src="shots/beach.jpg" width="1920" height="1200" loading="lazy" alt="PebbleLog as clear frosted glass in the Sky colour over a pink sunset sea">
-        <figcaption><strong>Clear · Sky.</strong> The glass blurs your own wallpaper, whatever it is.</figcaption>
-      </figure>
+    <div class="center reveal">
+      <span class="eyebrow">Holiday edition</span>
+      <h2>Christmas snow.</h2>
+      <p class="section-lead">Snow falls and settles on your list, with a bow, a Santa hat and little felt toys. Turn it on over any look from the tray menu.</p>
+    </div>
+
+    <div class="frame reveal">
+      <video id="xmas-video" src="media/christmas.mp4" poster="media/christmas-poster.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="PebbleLog with Christmas snow falling and settling on the widget"></video>
+      <button class="video-btn" type="button" id="video-btn" aria-label="Pause video">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="i-pause"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" class="i-play" hidden><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+      </button>
+    </div>
+
+    <div class="xmas-points reveal">
+      <div><h3>It really settles</h3><p>Flakes drift down and build an uneven drift along the bottom of the card.</p></div>
+      <div><h3>Shake it off</h3><p>Drag the widget and the snow crumbles away, then slowly builds back up.</p></div>
+      <div><h3>A tiny snow plough</h3><p>When the drift is full, a little truck drives in and a worker shovels it clear.</p></div>
     </div>
   </div>
 </section>
 
-<section class="features" id="features">
+<section id="features">
   <div class="wrap">
-    <h2>Small, quiet, always there</h2>
-    <div class="grid">
+    <div class="center reveal">
+      <span class="eyebrow">Features</span>
+      <h2>Small, quiet, always there.</h2>
+      <p class="section-lead">Everything a to-do list needs, and nothing it doesn't.</p>
+    </div>
+    <div class="grid reveal">
       <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><rect x="6" y="7" width="6" height="7" rx="1"/></svg>
         <h3>Lives on your desktop</h3>
-        <p>It sits behind your windows like part of the wallpaper and stays visible when you press Win + D. It never appears in the taskbar or Alt+Tab.</p>
+        <p>It sits behind your windows like part of the wallpaper and stays visible when you press Win + D. It never clutters the taskbar or Alt+Tab.</p>
       </div>
       <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
         <h3>Frosted glass</h3>
-        <p>The card blurs your wallpaper behind it. Choose Clear or Solid, with 17 colours, in light or dark mode.</p>
+        <p>The card blurs your wallpaper behind it. Pick Clear or Solid, then any of 17 colours, in light or dark.</p>
       </div>
       <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
         <h3>Private by design</h3>
         <p>Your tasks are saved only on your PC. No account, no cloud, no ads, no tracking.</p>
       </div>
       <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
         <h3>Never loses a task</h3>
         <p>Every change is saved the moment you make it, even if your laptop sleeps or the power cuts out.</p>
       </div>
       <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>
         <h3>Featherweight</h3>
-        <p>A single small program written in C. About 25 MB of memory and idle when you're not using it.</p>
+        <p>A single small program written in C. About 25 MB of memory, and idle when you're not using it.</p>
       </div>
       <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M6.3 7.5a8 8 0 1 0 11.4 0"/></svg>
         <h3>Starts with Windows</h3>
-        <p>It comes back every time you sign in. Turn that off any time from the tray icon.</p>
+        <p>It's back every time you sign in. Turn that off any time from the tray icon.</p>
       </div>
     </div>
   </div>
@@ -97,13 +173,19 @@
 
 <section class="pricing" id="pricing">
   <div class="wrap">
-    <h2>One price. Forever.</h2>
-    <div class="plan">
+    <div class="center reveal">
+      <span class="eyebrow">Pricing</span>
+      <h2>One price. Forever.</h2>
+      <p class="section-lead">No subscription, no upsells. Pay once and it's yours.</p>
+    </div>
+    <div class="plan reveal">
+      <div class="name">PebbleLog licence</div>
       <div class="amount">$5 <span>one-time</span></div>
       <ul>
         <li>Lifetime licence, no subscription</li>
         <li>Use it on up to 3 of your PCs</li>
         <li>All future updates included</li>
+        <li>Christmas snow and all 17 colours</li>
       </ul>
       <!-- Replace with your live Dodo Payments link -->
       <a class="btn" href="https://checkout.dodopayments.com/buy/YOUR_PRODUCT_ID" target="_blank" rel="noopener">Buy for $5</a>
@@ -114,15 +196,29 @@
 
 <section class="get" id="get">
   <div class="wrap">
-    <h2>How it works</h2>
-    <ol class="steps">
-      <li><strong>Buy PebbleLog.</strong> Your licence key arrives by email straight away.</li>
-      <li><strong>Install it</strong> from the Microsoft Store, or open PowerShell and run <code>winget install PriyanshiiJainn.Pebble</code></li>
-      <li><strong>Paste your licence key</strong> when PebbleLog asks for it. That's it: it never asks again.</li>
+    <div class="center reveal">
+      <span class="eyebrow">Getting started</span>
+      <h2>Up and running in a minute.</h2>
+    </div>
+    <ol class="steps reveal">
+      <li><strong>Buy PebbleLog</strong>Your licence key arrives by email straight away.</li>
+      <li><strong>Install it</strong>From the Microsoft Store, or in PowerShell run <code>winget install PriyanshiiJainn.Pebble</code></li>
+      <li><strong>Paste your key</strong>Enter it when PebbleLog asks. That's it: it never asks again.</li>
     </ol>
-    <p class="small" style="margin-top:22px">Works on Windows 10 and Windows 11.</p>
   </div>
 </section>
+
+<section class="cta">
+  <div class="wrap reveal">
+    <img src="logo-square.png" alt="">
+    <h2>Keep your day in view.</h2>
+    <p class="section-lead">A calm little list on your desktop, for $5 once.</p>
+    <!-- Replace with your live Dodo Payments link -->
+    <a class="btn" href="https://checkout.dodopayments.com/buy/YOUR_PRODUCT_ID" target="_blank" rel="noopener">Buy for $5</a>
+  </div>
+</section>
+
+</main>
 
 <footer>
   <div class="wrap">
@@ -135,5 +231,52 @@
   </div>
 </footer>
 
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // header border once scrolled
+  const header = document.querySelector('header.top');
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // fade sections in
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // copy winget command
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; } catch { b.textContent = 'Press Ctrl+C'; }
+    setTimeout(() => b.textContent = 'Copy', 1600);
+  }));
+
+  // theme showcase: tabs that advance on their own until one is clicked
+  const show = document.getElementById('showcase');
+  const tabs = [...show.querySelectorAll('.tab')], imgs = [...show.querySelectorAll('.stage img')];
+  let cur = 0, timer = null, auto = !reduce;
+  const select = i => {
+    cur = i;
+    tabs.forEach((t, k) => t.setAttribute('aria-selected', k === i));
+    imgs.forEach((im, k) => im.classList.toggle('on', k === i));
+    tabs[i].querySelector('.bar i').style.animation = 'none'; void tabs[i].offsetWidth; tabs[i].querySelector('.bar i').style.animation = '';
+  };
+  const tick = () => { clearTimeout(timer); if (auto) timer = setTimeout(() => { select((cur + 1) % tabs.length); tick(); }, 6000); };
+  tabs.forEach((t, i) => t.addEventListener('click', () => { auto = false; show.classList.add('stopped'); clearTimeout(timer); select(i); }));
+  tabs.forEach((t, i) => t.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault(); const n = (i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length; tabs[n].focus(); tabs[n].click();
+  }));
+  if (!auto) show.classList.add('stopped');
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) tick(); else clearTimeout(timer); }).observe(show);
+
+  // christmas video: plays while on screen
+  const v = document.getElementById('xmas-video'), vb = document.getElementById('video-btn');
+  let userPaused = reduce;
+  const icon = () => { const p = v.paused; vb.querySelector('.i-pause').hidden = p; vb.querySelector('.i-play').hidden = !p; vb.setAttribute('aria-label', p ? 'Play video' : 'Pause video'); };
+  v.addEventListener('play', icon); v.addEventListener('pause', icon); icon();
+  vb.addEventListener('click', () => { if (v.paused) { userPaused = false; v.play(); } else { userPaused = true; v.pause(); } });
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !userPaused) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause(); }, { threshold: .35 }).observe(v);
+})();
+</script>
 </body>
 </html>
