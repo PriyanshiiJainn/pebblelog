@@ -21,6 +21,7 @@
     <nav class="top">
       <a href="#looks">Looks</a>
       <a href="#christmas">Christmas</a>
+      <a href="#agents">Send to AI</a>
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
       <!-- Replace with your live Dodo Payments link -->
@@ -140,6 +141,48 @@
   </div>
 </section>
 
+<section class="agents" id="agents">
+  <div class="wrap agents-grid">
+    <div class="agents-copy reveal">
+      <span class="eyebrow">Send to AI</span>
+      <h2>Hold a task and drag it left. Your AI takes it from there.</h2>
+      <p class="section-lead">Hold a task and drag it left. PebbleLog opens your AI app, starts a new chat and pastes the task in for you.</p>
+      <ol class="agent-steps">
+        <li><b>Hold and drag left</b>Let go past halfway and it's sent.</li>
+        <li><b>A fresh chat opens</b>Your AI app comes to the front with the task already typed in.</li>
+        <li><b>You press Enter</b>Nothing is sent until you've read it over.</li>
+      </ol>
+      <p class="agent-pick-label">Works with <span>(pick yours from the tray menu)</span></p>
+      <div class="agent-pick" role="radiogroup" aria-label="AI to send tasks to">
+        <button type="button" role="radio" aria-checked="true">Claude</button>
+        <button type="button" role="radio" aria-checked="false">ChatGPT</button>
+        <button type="button" role="radio" aria-checked="false">Copilot</button>
+        <button type="button" role="radio" aria-checked="false">Perplexity</button>
+        <button type="button" role="radio" aria-checked="false">Grok</button>
+      </div>
+    </div>
+
+    <div class="swipe-demo reveal" id="swipe-demo">
+      <div class="mini" aria-label="PebbleLog widget">
+        <div class="mini-head"><span><img src="logo.png" alt="">PebbleLog</span><small>3 left</small></div>
+        <div class="mini-row"><i></i>Reply to Maya's email</div>
+        <div class="mini-slot">
+          <div class="mini-send"><span>Send to <b class="agent-name">Claude</b> &rarr;</span></div>
+          <div class="mini-row mini-swipe" id="swipe-row" tabindex="0" role="button" aria-label="Plan my trip to Lisbon. Drag left, or press Enter, to send it to your AI"><i></i>Plan my trip to Lisbon</div>
+        </div>
+        <div class="mini-row done"><i></i>Water the plants</div>
+        <div class="mini-row"><i></i>Finish slides for Monday</div>
+      </div>
+      <div class="chat" id="swipe-chat" aria-hidden="true">
+        <div class="chat-head"><b class="agent-name">Claude</b><small>New chat</small></div>
+        <div class="chat-box"><span id="chat-text"></span><i class="caret"></i></div>
+        <p class="chat-hint">Pasted. Press Enter when you're ready.</p>
+      </div>
+      <p class="swipe-try">Try it: hold the task and drag it left</p>
+    </div>
+  </div>
+</section>
+
 <section id="features">
   <div class="wrap">
     <div class="center reveal">
@@ -197,6 +240,7 @@
         <li>Use it on up to 3 of your PCs</li>
         <li>All future updates included</li>
         <li>Christmas snow and all 17 colours</li>
+        <li>Drag tasks to Claude, ChatGPT, Copilot, Perplexity or Grok</li>
       </ul>
       <!-- Replace with your live Dodo Payments link -->
       <a class="btn" href="https://checkout.dodopayments.com/buy/YOUR_PRODUCT_ID" target="_blank" rel="noopener">Buy for $5</a>
@@ -293,6 +337,65 @@
   const sicon = () => { sb.querySelector('.i-muted').hidden = !v.muted; sb.querySelector('.i-sound').hidden = v.muted; sb.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off'); };
   sb.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted && v.paused) { userPaused = false; v.play(); } sicon(); });
   v.addEventListener('volumechange', sicon); sicon();
+
+  // send to AI: drag the task left (or watch it play), let go past halfway and it lands in a new chat
+  const demo = document.getElementById('swipe-demo'), row = document.getElementById('swipe-row');
+  const send = demo.querySelector('.mini-send'), label = send.querySelector('span');
+  const chat = document.getElementById('swipe-chat'), chatText = document.getElementById('chat-text');
+  const task = 'Plan my trip to Lisbon';
+  let dx = 0, busy = false, demoAuto = !reduce, autoTimer = null, typeTimer = null, hideTimer = null;
+  const goal = () => row.offsetWidth * 0.5;
+  const setDx = d => {
+    dx = Math.min(0, Math.max(d, -row.offsetWidth + 24));
+    row.style.transform = `translateX(${dx}px)`;
+    send.style.opacity = dx < 0 ? 1 : 0;
+    send.classList.toggle('ready', -dx >= goal());
+    label.style.opacity = -dx > label.offsetWidth + 28 ? 1 : 0;
+  };
+  const springBack = () => { row.classList.add('spring'); setDx(0); setTimeout(() => row.classList.remove('spring'), 400); };
+  const sendIt = () => {
+    clearTimeout(typeTimer); clearTimeout(hideTimer);
+    chatText.textContent = ''; chat.classList.add('on');
+    let i = 0;
+    const type = () => { if (i < task.length) { chatText.textContent += task[i++]; typeTimer = setTimeout(type, reduce ? 0 : 28); } };
+    typeTimer = setTimeout(type, reduce ? 0 : 350);
+    hideTimer = setTimeout(() => chat.classList.remove('on'), 3600);
+  };
+  const release = () => { const sent = -dx >= goal(); springBack(); if (sent) sendIt(); };
+  const play = (done) => { // a swipe acted out: out past halfway, a beat, let go
+    busy = true; const to = -row.offsetWidth * 0.64, t0 = performance.now(), ms = 900;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      setDx(to * e);
+      if (k < 1) requestAnimationFrame(step);
+      else setTimeout(() => { release(); busy = false; done && done(); }, 280);
+    };
+    requestAnimationFrame(step);
+  };
+  const loop = () => { clearTimeout(autoTimer); if (demoAuto) autoTimer = setTimeout(() => play(loop), 1400 + 4200); };
+  const stopAuto = () => { demoAuto = false; clearTimeout(autoTimer); demo.classList.add('touched'); };
+
+  let startX = null;
+  row.addEventListener('pointerdown', e => {
+    if (busy) return; stopAuto(); startX = e.clientX - dx; try { row.setPointerCapture(e.pointerId); } catch {} row.classList.add('dragging');
+  });
+  row.addEventListener('pointermove', e => { if (startX !== null) setDx(e.clientX - startX); });
+  const up = () => { if (startX === null) return; startX = null; row.classList.remove('dragging'); release(); };
+  row.addEventListener('pointerup', up); row.addEventListener('pointercancel', up);
+  row.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !busy) { e.preventDefault(); stopAuto(); play(); } });
+
+  // which AI: the chips, and the name shown on the swipe and the chat
+  const chips = [...document.querySelectorAll('.agent-pick button')];
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(o => o.setAttribute('aria-checked', o === c));
+    demo.querySelectorAll('.agent-name').forEach(n => n.textContent = c.textContent);
+  }));
+
+  setDx(0);
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && demoAuto) { if (!busy) { clearTimeout(autoTimer); autoTimer = setTimeout(() => play(loop), 700); } }
+    else clearTimeout(autoTimer);
+  }, { threshold: .5 }).observe(demo);
 })();
 </script>
 </body>
