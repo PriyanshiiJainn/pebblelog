@@ -7,10 +7,9 @@
 <meta name="description" content="PebbleLog is a small frosted-glass to-do list that lives on your Windows desktop. $5 once, yours for life.">
 <meta property="og:title" content="PebbleLog: your to-do list, right on your desktop">
 <meta property="og:description" content="A tiny frosted-glass to-do widget for Windows 10 and 11. $5 once, yours for life.">
-<meta property="og:image" content="shots/lake.jpg">
+<meta property="og:image" content="shots/beach.jpg">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="logo.png">
-<link rel="preload" href="fonts/GoogleSansFlex.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -45,7 +44,7 @@
     <p class="fine">One-time payment · Windows 10 and 11 · No account needed</p>
 
     <div class="frame reveal">
-      <img src="shots/lake.jpg" width="1920" height="1200" alt="PebbleLog's frosted-glass to-do widget on a Windows desktop with a mountain lake wallpaper">
+      <img src="shots/beach.jpg" width="1920" height="1200" alt="PebbleLog as clear frosted glass in the Sky colour over a pink sunset sea">
     </div>
 
     <div class="facts reveal">
@@ -106,25 +105,37 @@
 </section>
 
 <section class="xmas" id="christmas">
-  <div class="wrap">
-    <div class="center reveal">
-      <span class="eyebrow">Holiday edition</span>
-      <h2>Christmas snow.</h2>
-      <p class="section-lead">Snow falls and settles on your list, with a bow, a Santa hat and little felt toys. Turn it on over any look from the tray menu.</p>
+  <div class="wrap xmas-grid">
+    <div class="xmas-copy reveal">
+      <p class="xmas-tag">new for the holidays</p>
+      <h2>Christmas snow</h2>
+      <p class="xmas-lead">Turn it on from the tray menu. Then try dragging your list around.</p>
+      <svg class="xmas-tree" viewBox="0 0 220 300" aria-hidden="true">
+          <ellipse cx="110" cy="286" rx="104" ry="16" fill="#FFF6E5"/>
+          <rect x="99" y="236" width="22" height="44" rx="6" fill="#8A5A3B"/>
+          <path d="M110 128 L190 236 Q170 248 150 238 Q130 250 110 240 Q90 250 70 238 Q50 248 30 236 Z" fill="#3F9B4E"/>
+          <path d="M110 84 L172 170 Q156 181 141 172 Q125 182 110 174 Q95 182 79 172 Q64 181 48 170 Z" fill="#4CAF5C"/>
+          <path d="M110 44 L152 108 Q140 116 130 110 Q120 117 110 111 Q100 117 90 110 Q80 116 68 108 Z" fill="#5BBE69"/>
+          <path d="M62 200 Q110 222 166 196" fill="none" stroke="#FFF6E5" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round" opacity=".9"/>
+          <path d="M80 140 Q112 158 148 136" fill="none" stroke="#FFF6E5" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round" opacity=".9"/>
+          <circle cx="76" cy="214" r="7" fill="#E2383F"/><circle cx="138" cy="222" r="7" fill="#F6C945"/><circle cx="160" cy="206" r="6" fill="#E2383F"/>
+          <circle cx="96" cy="160" r="6" fill="#F6C945"/><circle cx="132" cy="154" r="6" fill="#E2383F"/><circle cx="110" cy="100" r="5.5" fill="#E2383F"/>
+          <path d="M110 18 l6.5 13.2 14.5 2.1 -10.5 10.2 2.5 14.5 -13 -6.8 -13 6.8 2.5 -14.5 -10.5 -10.2 14.5 -2.1z" fill="#F6C945"/>
+          <rect x="150" y="256" width="34" height="26" rx="4" fill="#E2383F"/><rect x="163" y="256" width="8" height="26" fill="#FFF6E5"/>
+          <path d="M167 256 q-12 -12 -14 -2 q6 4 14 2 q8 2 14 -2 q-2 -10 -14 2z" fill="#FFF6E5"/>
+        </svg>
     </div>
 
     <div class="frame reveal">
-      <video id="xmas-video" src="media/christmas.mp4" poster="media/christmas-poster.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="PebbleLog with Christmas snow falling and settling on the widget"></video>
+      <video id="xmas-video" src="media/christmas.mp4" poster="media/christmas-poster.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="PebbleLog with Christmas snow: dragging the widget shakes the snow off; later the drift fills up, a little sweeper truck drives in and a worker shovels the path clear"></video>
+      <button class="video-btn sound-btn" type="button" id="sound-btn" aria-label="Turn sound on">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i-muted"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="i-sound" hidden><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      </button>
       <button class="video-btn" type="button" id="video-btn" aria-label="Pause video">
         <svg viewBox="0 0 24 24" fill="currentColor" class="i-pause"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
         <svg viewBox="0 0 24 24" fill="currentColor" class="i-play" hidden><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
       </button>
-    </div>
-
-    <div class="xmas-points reveal">
-      <div><h3>It really settles</h3><p>Flakes drift down and build an uneven drift along the bottom of the card.</p></div>
-      <div><h3>Shake it off</h3><p>Drag the widget and the snow crumbles away, then slowly builds back up.</p></div>
-      <div><h3>A tiny snow plough</h3><p>When the drift is full, a little truck drives in and a worker shovels it clear.</p></div>
     </div>
   </div>
 </section>
@@ -202,7 +213,7 @@
     </div>
     <ol class="steps reveal">
       <li><strong>Buy PebbleLog</strong>Your licence key arrives by email straight away.</li>
-      <li><strong>Install it</strong>From the Microsoft Store, or in PowerShell run <code>winget install PriyanshiiJainn.Pebble</code></li>
+      <li><strong>Install it</strong>In PowerShell, run <code>winget install PriyanshiiJainn.Pebble</code></li>
       <li><strong>Paste your key</strong>Enter it when PebbleLog asks. That's it: it never asks again.</li>
     </ol>
   </div>
@@ -276,6 +287,12 @@
   v.addEventListener('play', icon); v.addEventListener('pause', icon); icon();
   vb.addEventListener('click', () => { if (v.paused) { userPaused = false; v.play(); } else { userPaused = true; v.pause(); } });
   new IntersectionObserver(([e]) => { if (e.isIntersecting && !userPaused) v.play().catch(() => {}); else if (!e.isIntersecting) v.pause(); }, { threshold: .35 }).observe(v);
+
+  // sound: off until asked for (browsers only autoplay muted video)
+  const sb = document.getElementById('sound-btn');
+  const sicon = () => { sb.querySelector('.i-muted').hidden = !v.muted; sb.querySelector('.i-sound').hidden = v.muted; sb.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off'); };
+  sb.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted && v.paused) { userPaused = false; v.play(); } sicon(); });
+  v.addEventListener('volumechange', sicon); sicon();
 })();
 </script>
 </body>
