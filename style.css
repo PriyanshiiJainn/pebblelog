@@ -1,10 +1,17 @@
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url("GoogleSansFlex.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
-  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font: "Google Sans Flex", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --bg: #ffffff;
   --ink: #0b0b0f;
   --ink-2: #2a2a31;
   --dim: #55555f;
-  --faint: #8a8a94;
+  --faint: #6b6b75;
   --line: #ececf0;
   --soft: #f5f6f8;
   --accent: #0066ff;
@@ -20,6 +27,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body { margin: 0; }
 a { color: var(--accent); text-decoration: none; }
@@ -58,6 +66,8 @@ nav.top a.btn:hover { background: var(--accent); color: #fff; }
 }
 .btn:hover { background: var(--accent); text-decoration: none; }
 .btn:active { transform: scale(.98); }
+.btn.ghost { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px #d9d9df; }
+.btn.ghost:hover { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 
 .cmd {
   display: inline-flex; align-items: center; gap: 12px;
@@ -95,7 +105,9 @@ section { padding: 112px 0; }
 
 .frame { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: #e9ebef; }
 .frame img, .frame video { width: 100%; height: auto; }
-.hero .frame { margin: 72px auto 0; max-width: 1100px; }
+.hero .frame { margin: 72px auto 0; max-width: 1100px; aspect-ratio: 16 / 9; }
+/* zoom in on the widget: in the full shot it is only a small card in the middle of the sea */
+.hero .frame img { height: 100%; object-fit: cover; transform: scale(1.55); transform-origin: 50% 40%; }
 
 /* hero motion: words rise out of a blur, "desktop." shimmers blue, "widget" gets a blue underline */
 .hero h1 .w { display: inline-block; }
@@ -105,18 +117,18 @@ section { padding: 112px 0; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero h1 .w { animation: rise .95s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 75ms + 120ms); }
-  .hero h1 .shine { animation: rise .95s cubic-bezier(.2, .8, .2, 1) both, shine 5.5s ease-in-out 1.4s infinite; animation-delay: calc(var(--i) * 75ms + 120ms), 1.4s; }
-  .hero .badge { animation: rise .8s cubic-bezier(.2, .8, .2, 1) both; }
-  .hero .lead { animation: rise .9s cubic-bezier(.2, .8, .2, 1) .7s both; }
-  .hero .actions { animation: rise .9s cubic-bezier(.2, .8, .2, 1) .82s both; }
-  .hero .fine { animation: rise .9s cubic-bezier(.2, .8, .2, 1) .94s both; }
-  .hero .ul { animation: draw .7s cubic-bezier(.6, 0, .2, 1) 1.5s both; }
-  .hero .actions .btn { transition: background .15s, transform .15s, translate .35s cubic-bezier(.2, .8, .2, 1); }
+  /* short and blur-free, so the headline and the Buy button are readable almost at once */
+  .hero h1 .w { animation: rise .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 35ms); }
+  .hero h1 .shine { animation: rise .5s cubic-bezier(.2, .8, .2, 1) both, shine 5.5s ease-in-out 1.2s infinite; animation-delay: calc(var(--i) * 35ms), 1.2s; }
+  .hero .badge { animation: rise .45s cubic-bezier(.2, .8, .2, 1) both; }
+  .hero .lead { animation: rise .5s cubic-bezier(.2, .8, .2, 1) .2s both; }
+  .hero .actions { animation: rise .5s cubic-bezier(.2, .8, .2, 1) .25s both; }
+  .hero .fine { animation: rise .5s cubic-bezier(.2, .8, .2, 1) .3s both; }
+  .hero .ul { animation: draw .6s cubic-bezier(.6, 0, .2, 1) .7s both; }
 }
 .hero .ul { background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2.5px no-repeat; padding-bottom: 2px; }
 @keyframes draw { from { background-size: 0 2.5px; } }
-@keyframes rise { from { opacity: 0; filter: blur(12px); transform: translateY(.45em); } }
+@keyframes rise { from { opacity: 0; transform: translateY(.3em); } }
 @keyframes shine { 0% { background-position: 100% 0; } 45%, 100% { background-position: 0 0; } }
 
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 72px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -290,6 +302,26 @@ section.get { border-top: 1px solid var(--line); }
 .steps strong { display: block; color: var(--ink); font-size: 19px; font-weight: 620; letter-spacing: -0.015em; margin-bottom: 6px; }
 code { font-family: var(--font); background: var(--soft); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; font-size: 13.5px; color: var(--ink-2); }
 
+.alt-install { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 32px; color: var(--dim); font-size: 15px; }
+
+/* ---------- faq ---------- */
+section.faq { border-top: 1px solid var(--line); }
+.faq-list { max-width: 760px; margin: 48px auto 0; border-top: 1px solid var(--line); }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary {
+  list-style: none; cursor: pointer; padding: 20px 40px 20px 0; position: relative;
+  font-size: 17.5px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: ""; position: absolute; right: 6px; top: 50%; width: 10px; height: 10px; margin-top: -7px;
+  border-right: 2px solid var(--dim); border-bottom: 2px solid var(--dim); transform: rotate(45deg); transition: transform .2s;
+}
+.faq-list details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.faq-list summary:hover { color: var(--accent); }
+.faq-list summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.faq-list details p { margin: -6px 0 22px; color: var(--dim); font-size: 16px; max-width: 40em; }
+
 /* ---------- final cta ---------- */
 .cta { text-align: center; padding: 120px 0; border-top: 1px solid var(--line); }
 .cta img { width: 64px; height: 64px; margin: 0 auto 28px; }
@@ -309,7 +341,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 footer a { color: var(--dim); margin-right: 22px; }
 
 /* ---------- reveal ---------- */
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .35s ease, transform .45s ease; }
 .js .reveal.in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
