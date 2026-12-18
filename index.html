@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.png">
 <link rel="preload" href="GoogleSansFlex.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -23,6 +23,7 @@
   <div class="wrap">
     <a class="brand" href="index.html"><img src="logo.png" alt="">PebbleLog</a>
     <nav class="top">
+      <a href="#size">Any size</a>
       <a href="#looks">Looks</a>
       <a href="#agents">Send to AI</a>
       <a href="#features">Features</a>
@@ -40,7 +41,7 @@
   <div class="wrap">
     <div class="badge"><b>New</b> Christmas snow is here for the holidays</div>
     <h1 class="split" aria-label="Your to-do list, right on your desktop."><span aria-hidden="true"><span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">to-do</span> <span class="w" style="--i:2">list,</span> <span class="w" style="--i:3">right</span> <span class="w" style="--i:4">on</span> <span class="w" style="--i:5">your</span> <span class="w shine" style="--i:6">desktop.</span></span></h1>
-    <p class="lead">PebbleLog is a tiny frosted-glass <span class="ul">widget</span> that sits on your Windows wallpaper. Your tasks stay in view, without opening an app.</p>
+    <p class="lead">PebbleLog is a tiny frosted-glass <span class="ul">widget</span> that sits on your Windows wallpaper. Make it any size, put it anywhere, and your tasks stay in view without opening an app.</p>
     <div class="actions">
       <!-- Replace with your live Dodo Payments link -->
       <a class="btn" href="https://checkout.dodopayments.com/buy/YOUR_PRODUCT_ID" target="_blank" rel="noopener">Buy for $5</a>
@@ -56,8 +57,40 @@
     <div class="facts reveal">
       <div><strong>~25 MB</strong><span>of memory, idle when unused</span></div>
       <div><strong>0</strong><span>network connections</span></div>
-      <div><strong>17</strong><span>colours, two styles</span></div>
+      <div><strong>Any size</strong><span>resize from every edge</span></div>
       <div><strong>$5</strong><span>once, yours for life</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="size" id="size">
+  <div class="wrap size-grid">
+    <div class="size-copy reveal">
+      <span class="eyebrow">Any size, anywhere</span>
+      <h2>As big or as small as you like.</h2>
+      <p class="section-lead">Drag any edge or corner to resize PebbleLog. Drag the top to put it anywhere on your desktop. It stays exactly where you left it.</p>
+      <ul class="size-ideas">
+        <li><b>A sliver in the corner</b>Just the next few tasks, out of the way.</li>
+        <li><b>A tall column down the side</b>Your whole day, top to bottom.</li>
+        <li><b>A big board in the middle</b>Everything at a glance on a second screen.</li>
+      </ul>
+    </div>
+
+    <div class="size-demo reveal" id="size-demo">
+      <div class="mini rz" id="rz" role="img" aria-label="A PebbleLog widget being resized and moved around a desktop wallpaper">
+        <div class="mini-head rz-move"><span><img src="logo.png" alt="">PebbleLog</span><small>5 left</small></div>
+        <div class="mini-row"><i></i>Reply to Maya's email</div>
+        <div class="mini-row"><i></i>Plan my trip to Lisbon</div>
+        <div class="mini-row done"><i></i>Water the plants</div>
+        <div class="mini-row"><i></i>Finish slides for Monday</div>
+        <div class="mini-row"><i></i>Book the dentist</div>
+        <div class="mini-row"><i></i>Call Grandma</div>
+        <div class="mini-row done"><i></i>Pay the electricity bill</div>
+        <div class="mini-row"><i></i>Pick up the dry cleaning</div>
+        <span class="rz-grip" aria-hidden="true"></span>
+        <span class="rz-cursor" aria-hidden="true"></span>
+      </div>
+      <p class="size-try">Try it: drag a corner, or drag the top to move it</p>
     </div>
   </div>
 </section>
@@ -454,6 +487,83 @@
     if (e.isIntersecting && demoAuto) { if (!busy) { clearTimeout(autoTimer); autoTimer = setTimeout(() => play(loop), 700); } }
     else clearTimeout(autoTimer);
   }, { threshold: .5 }).observe(demo);
+})();
+</script>
+<script>
+// any size: drag an edge or corner to resize the widget, drag anywhere else on it to move it.
+// Until someone touches it, it plays through a few sizes and places by itself.
+(() => {
+  const stage = document.getElementById('size-demo'), w = document.getElementById('rz');
+  if (!stage || !w) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MINW = 170, MINH = 110, EDGE = 10, CORNER = 22;
+  let r = { x: 0, y: 0, w: 0, h: 0 };
+  const box = () => ({ W: stage.clientWidth, H: stage.clientHeight });
+  const apply = () => { w.style.left = r.x + 'px'; w.style.top = r.y + 'px'; w.style.width = r.w + 'px'; w.style.height = r.h + 'px'; };
+  const clamp = () => {
+    const { W, H } = box();
+    r.w = Math.min(Math.max(r.w, MINW), W); r.h = Math.min(Math.max(r.h, MINH), H);
+    r.x = Math.min(Math.max(r.x, 0), W - r.w); r.y = Math.min(Math.max(r.y, 0), H - r.h);
+  };
+  const frac = f => { const { W, H } = box(); r = { x: f.x * W, y: f.y * H, w: f.w * W, h: f.h * H }; clamp(); apply(); };
+
+  // the demo: grow from a small card into a tall column, then a big board, shrink, move to the corner and back
+  const frames = [
+    { x: .06, y: .09, w: .30, h: .36, grip: 1 },
+    { x: .06, y: .09, w: .30, h: .84, grip: 1 },
+    { x: .06, y: .09, w: .64, h: .84, grip: 1 },
+    { x: .06, y: .09, w: .30, h: .36, grip: 1 },
+    { x: .64, y: .07, w: .30, h: .36 },
+    { x: .06, y: .09, w: .30, h: .36 },
+  ];
+  let auto = !reduce, step = 0, timer = 0, visible = false;
+  const tick = () => {
+    if (!auto || !visible) return;
+    step = (step + 1) % frames.length;
+    w.classList.toggle('sizing', !!frames[step].grip);
+    frac(frames[step]);
+    timer = setTimeout(tick, step === 0 ? 1600 : 2000);
+  };
+  const stopAuto = () => { if (!auto) return; auto = false; clearTimeout(timer); w.classList.remove('auto', 'sizing'); stage.classList.add('touched'); };
+  frac(frames[0]);
+  if (auto) w.classList.add('auto');
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting; clearTimeout(timer);
+    if (visible && auto) timer = setTimeout(tick, 900);
+  }, { threshold: .4 }).observe(stage);
+  addEventListener('resize', () => { if (auto) frac(frames[step]); else { clamp(); apply(); } });
+
+  // which edge is the pointer on (corners get a bigger grip, as in the app)
+  const edgeAt = e => {
+    const b = w.getBoundingClientRect(), px = e.clientX - b.left, py = e.clientY - b.top;
+    let L = px < EDGE, R = px >= b.width - EDGE, T = py < EDGE, B = py >= b.height - EDGE;
+    if ((L || R) && (py < CORNER || py >= b.height - CORNER)) { T = py < CORNER; B = !T; }
+    if ((T || B) && (px < CORNER || px >= b.width - CORNER)) { L = px < CORNER; R = !L; }
+    return (T ? 'n' : B ? 's' : '') + (L ? 'w' : R ? 'e' : '');
+  };
+  let drag = null;
+  w.addEventListener('pointermove', e => {
+    if (!drag) { const ed = edgeAt(e); w.style.cursor = ed ? ed + '-resize' : 'move'; return; }
+    const dx = e.clientX - drag.px, dy = e.clientY - drag.py, s = drag.r, ed = drag.edge;
+    const { W, H } = box();
+    if (!ed) { r = { ...s, x: s.x + dx, y: s.y + dy }; clamp(); apply(); return; }
+    let x1 = s.x, y1 = s.y, x2 = s.x + s.w, y2 = s.y + s.h;
+    if (ed.includes('w')) x1 = Math.min(Math.max(x1 + dx, 0), x2 - MINW);
+    if (ed.includes('e')) x2 = Math.max(Math.min(x2 + dx, W), x1 + MINW);
+    if (ed.includes('n')) y1 = Math.min(Math.max(y1 + dy, 0), y2 - MINH);
+    if (ed.includes('s')) y2 = Math.max(Math.min(y2 + dy, H), y1 + MINH);
+    r = { x: x1, y: y1, w: x2 - x1, h: y2 - y1 }; apply();
+  });
+  w.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    stopAuto();
+    r = { x: w.offsetLeft, y: w.offsetTop, w: w.offsetWidth, h: w.offsetHeight };
+    drag = { px: e.clientX, py: e.clientY, r: { ...r }, edge: edgeAt(e) };
+    try { w.setPointerCapture(e.pointerId); } catch {}
+    e.preventDefault();
+  });
+  const end = () => { drag = null; };
+  w.addEventListener('pointerup', end); w.addEventListener('pointercancel', end);
 })();
 </script>
 <script src="contact.js?v=2" defer></script>

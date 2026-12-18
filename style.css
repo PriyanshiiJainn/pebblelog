@@ -273,6 +273,47 @@ section { padding: 112px 0; }
 }
 .swipe-demo.touched .swipe-try { opacity: 0; }
 
+/* ---------- any size: a widget on a wallpaper you can resize and move ---------- */
+section.size { border-top: 1px solid var(--line); }
+.size-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: center; }
+.size-copy { order: 2; }
+.size h2 { max-width: 11em; }
+.size-ideas { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 16px; }
+.size-ideas li { position: relative; padding-left: 44px; color: var(--dim); font-size: 15.5px; line-height: 1.5; }
+.size-ideas li::before {
+  content: ""; position: absolute; left: 0; top: 1px; width: 28px; height: 28px; border-radius: 8px; background: var(--accent-soft);
+}
+.size-ideas li::after { content: ""; position: absolute; border-radius: 3px; background: var(--accent); }
+.size-ideas li:nth-child(1)::after { left: 15px; top: 5px; width: 9px; height: 8px; }
+.size-ideas li:nth-child(2)::after { left: 5px; top: 5px; width: 7px; height: 20px; }
+.size-ideas li:nth-child(3)::after { left: 7px; top: 8px; width: 14px; height: 14px; }
+.size-ideas b { display: block; color: var(--ink); font-weight: 600; font-size: 16.5px; }
+
+.size-demo {
+  position: relative; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+  background: url("shots/lake.jpg") 100% 53% / 182% auto; aspect-ratio: 16 / 11; user-select: none; -webkit-user-select: none;
+}
+.mini.rz { position: absolute; left: 8%; top: 12%; width: 220px; height: 200px; overflow: hidden; padding: 14px 14px 16px; border-radius: 20px; transition: none; touch-action: none; }
+.rz.auto { transition: left .9s cubic-bezier(.45, 0, .2, 1), top .9s cubic-bezier(.45, 0, .2, 1), width .9s cubic-bezier(.45, 0, .2, 1), height .9s cubic-bezier(.45, 0, .2, 1); }
+.rz .mini-head { margin-bottom: 8px; cursor: move; white-space: nowrap; gap: 8px; }
+.rz .mini-row { height: 34px; font-size: 13.5px; margin-top: 6px; }
+.rz-grip {
+  position: absolute; right: 6px; bottom: 6px; width: 14px; height: 14px; pointer-events: none; opacity: .7;
+  background: linear-gradient(135deg, transparent 55%, #1b2233 55% 62%, transparent 62% 72%, #1b2233 72% 79%, transparent 79%);
+}
+/* a pointer that seems to hold the corner while the demo plays by itself */
+.rz-cursor {
+  position: absolute; right: -2px; bottom: -4px; width: 22px; height: 22px; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M5 5v6M5 5h6M19 19v-6M19 19h-6' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M5 5l14 14M5 5v6M5 5h6M19 19v-6M19 19h-6' fill='none' stroke='%231b2233' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.rz.auto.sizing .rz-cursor { opacity: 1; }
+.size-try {
+  position: absolute; right: 16px; bottom: 16px; margin: 0; white-space: nowrap;
+  font-size: 13px; color: #1b2233; background: rgba(255, 255, 255, .75); border-radius: 999px; padding: 4px 12px;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: opacity .3s; pointer-events: none;
+}
+.size-demo.touched .size-try { opacity: 0; }
+
 /* ---------- features ---------- */
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 56px; }
 .feature { background: #fff; padding: 36px 32px 38px; }
@@ -367,6 +408,9 @@ footer a { color: var(--dim); margin-right: 22px; }
   .xmas .frame { transform: none; }
   .agents-grid { grid-template-columns: 1fr; gap: 40px; }
   .swipe-demo { aspect-ratio: auto; min-height: 420px; }
+  .size-grid { grid-template-columns: 1fr; gap: 40px; }
+  .size-copy { order: 0; }
+  .size-demo { aspect-ratio: auto; height: 440px; background-size: auto 100%; background-position: 100% 50%; }
   .facts { grid-template-columns: 1fr 1fr; }
   .facts div:nth-child(3) { border-left: 0; }
   .facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
