@@ -318,6 +318,8 @@ section.get { border-top: 1px solid var(--line); }
 code { font-family: var(--font); background: var(--soft); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; font-size: 13.5px; color: var(--ink-2); }
 
 .alt-install { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 32px; color: var(--dim); font-size: 15px; }
+.alt-note { text-align: center; color: var(--faint); font-size: 14px; line-height: 1.6; max-width: 40em; margin: 20px auto 0; }
+.alt-note a, .fine a { color: var(--accent); }
 
 /* ---------- faq ---------- */
 section.faq { border-top: 1px solid var(--line); }
