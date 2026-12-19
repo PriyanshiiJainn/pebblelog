@@ -364,6 +364,13 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // visitors in India see the rupee price (judged from the clock's time zone, nothing is sent anywhere)
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if (tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta') {
+    document.querySelectorAll('a[href*="checkout.dodopayments.com"], .facts strong, .plan .amount, .section-lead')
+      .forEach(el => { el.innerHTML = el.innerHTML.replace('$4.99', '₹250'); });
+  }
+
   // header border once scrolled
   const header = document.querySelector('header.top');
   const onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
