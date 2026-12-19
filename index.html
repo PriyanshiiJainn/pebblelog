@@ -16,7 +16,7 @@
 <link rel="icon" href="favicon.png?v=2" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="favicon.png?v=2">
 <link rel="preload" href="GoogleSansFlex.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=11">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -45,7 +45,7 @@
       <a class="btn" href="https://checkout.dodopayments.com/buy/pdt_0NuQYEJ98OYp0ivSz4HWG?quantity=1" target="_blank" rel="noopener">Buy for $4.99</a>
       <div class="cmd"><span><span class="prompt">&gt;</span> <span class="cmd-text">winget install PriyanshiiJainn.Pebble</span></span><button type="button" data-copy="winget install PriyanshiiJainn.Pebble">Copy</button></div>
     </div>
-    <p class="fine">One-time payment · Windows 10 and 11 · No account needed<br>Install it with winget, then paste the licence key from your receipt. <a href="#get">Other ways to install</a></p>
+    <p class="fine">One-time payment · Windows 10 and 11 · No account needed<br>Install it with winget, then paste the licence key from your receipt. <a href="#winget">How to install</a></p>
 
     <div class="frame reveal">
       <img src="shots/beach.jpg" width="1920" height="1200" alt="PebbleLog as clear frosted glass in the Sky colour over a pink sunset sea">
@@ -270,14 +270,44 @@
     </div>
     <ol class="steps reveal">
       <li><strong>Buy PebbleLog</strong>Your licence key arrives by email straight away.</li>
-      <li><strong>Install it</strong>Open Terminal, paste the winget command below and press Enter. No admin rights, and no Windows warning.</li>
+      <li><strong>Install it</strong>Run one command with winget, Windows' built-in app installer. The steps are below. No admin rights, and no Windows warning.</li>
       <li><strong>Paste your key</strong>Click <b>I have a licence key</b> and paste it in. That's it: it never asks again.</li>
     </ol>
-    <div class="alt-install reveal">
-      <span>Install with winget</span>
-      <div class="cmd"><span><span class="prompt">&gt;</span> <span class="cmd-text">winget install PriyanshiiJainn.Pebble</span></span><button type="button" data-copy="winget install PriyanshiiJainn.Pebble">Copy</button></div>
+    <div class="winget-how reveal" id="winget">
+      <h3>How to install with winget</h3>
+      <p class="pending">Coming soon: Microsoft is still reviewing PebbleLog for winget, so for now it says <b>No package found</b>. Until then, <a href="#download">download Pebble.exe</a> instead.</p>
+      <ol>
+        <li>Press the <b>Windows</b> key, type <b>Terminal</b> and press <b>Enter</b>. On Windows 10, type <b>PowerShell</b> instead.</li>
+        <li>Copy this command:
+          <div class="cmd"><span><span class="prompt">&gt;</span> <span class="cmd-text">winget install PriyanshiiJainn.Pebble</span></span><button type="button" data-copy="winget install PriyanshiiJainn.Pebble">Copy</button></div>
+        </li>
+        <li>Right-click inside the Terminal window to paste it (or press <b>Ctrl+V</b>), then press <b>Enter</b>.</li>
+        <li>If it asks <b>Do you agree to all the source agreements terms?</b>, type <b>Y</b> and press <b>Enter</b>.</li>
+        <li>When it says <b>Successfully installed</b>, PebbleLog opens on its own. Click <b>I have a licence key</b> and paste the key from your receipt.</li>
+      </ol>
     </div>
-    <p class="alt-note reveal">No winget, or it says <b>No package found</b>? <a href="https://github.com/PriyanshiiJainn/pebbles/releases/latest/download/Pebble.exe">Download Pebble.exe</a> and double-click it instead. Windows may say <b>Windows protected your PC</b>: click <b>More info</b>, then <b>Run anyway</b>.</p>
+    <div class="winget-how reveal" id="download">
+      <h3>Or download Pebble.exe</h3>
+      <p>If winget says <b>No package found</b> or <b>'winget' is not recognized</b>, <a href="https://github.com/PriyanshiiJainn/pebbles/releases/latest/download/Pebble.exe">download Pebble.exe</a> and double-click it. PebbleLog isn't code-signed yet, so Windows shows a blue warning the first time. It's safe to continue:</p>
+      <div class="ss-steps">
+        <figure>
+          <div class="ss" aria-hidden="true">
+            <div class="ss-title">Windows protected your PC</div>
+            <div class="ss-text">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</div>
+            <span class="ss-link ss-hit">More info</span>
+          </div>
+          <figcaption><b>1.</b> Click <b>More info</b></figcaption>
+        </figure>
+        <figure>
+          <div class="ss" aria-hidden="true">
+            <div class="ss-title">Windows protected your PC</div>
+            <div class="ss-text">App: Pebble.exe<br>Publisher: Unknown publisher</div>
+            <div class="ss-btns"><span class="ss-btn ss-hit">Run anyway</span><span class="ss-btn">Don't run</span></div>
+          </div>
+          <figcaption><b>2.</b> Click <b>Run anyway</b></figcaption>
+        </figure>
+      </div>
+    </div>
   </div>
 </section>
 
