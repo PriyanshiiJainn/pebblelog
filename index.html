@@ -364,12 +364,18 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // visitors in India see the rupee price (judged from the clock's time zone, nothing is sent anywhere)
+  // visitors in India see the rupee price: a first guess from the time zone, then the country of
+  // their IP address from our Cloudflare Worker (it returns only the country code and keeps nothing)
+  const priced = [...document.querySelectorAll('a[href*="checkout.dodopayments.com"], .facts strong, .plan .amount, .section-lead')]
+    .filter(el => el.innerHTML.includes('$4.99'))
+    .map(el => [el, el.innerHTML]);
+  const showRupees = inr => priced.forEach(([el, html]) => { el.innerHTML = inr ? html.replace('$4.99', '₹250') : html; });
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  if (tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta') {
-    document.querySelectorAll('a[href*="checkout.dodopayments.com"], .facts strong, .plan .amount, .section-lead')
-      .forEach(el => { el.innerHTML = el.innerHTML.replace('$4.99', '₹250'); });
-  }
+  showRupees(tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta');
+  fetch('https://pebblelog-country.chiragbhargava001.workers.dev/', { signal: AbortSignal.timeout(4000) })
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(cc => { if (/^[A-Z]{2}$/.test(cc.trim()) && cc.trim() !== 'XX') showRupees(cc.trim() === 'IN'); })
+    .catch(() => {});
 
   // header border once scrolled
   const header = document.querySelector('header.top');
